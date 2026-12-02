@@ -38,7 +38,7 @@
     const filter = $(".gallery-filter select", projectContent);
     function renderGallery(group = "all") {
       const shown = gallery.map((image, index) => ({ ...image, index })).filter((image) => group === "all" || image.group === group);
-      grid.innerHTML = shown.map((image) => `<button type="button" class="gallery-tile" data-image-index="${image.index}" aria-label="View ${esc(image.label)}"><span class="gallery-image"><img src="${esc(image.src)}" alt="${esc(image.label)}" loading="lazy"></span><span class="gallery-caption">${esc(image.label)}</span><span class="gallery-group">${esc(image.group)}</span></button>`).join("");
+      grid.innerHTML = shown.map((image) => `<button type="button" class="gallery-item" data-image-index="${image.index}" aria-label="View ${esc(image.label)}"><span class="gallery-image"><img src="${esc(image.src)}" alt="${esc(image.label)}" loading="lazy"></span><span class="gallery-caption">${esc(image.label)}</span><span class="gallery-group">${esc(image.group)}</span></button>`).join("");
     }
     renderGallery();
     filter.addEventListener("change", () => renderGallery(filter.value));
